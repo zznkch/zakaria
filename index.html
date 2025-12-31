@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAKARIA — Contact</title>
+
+<!-- Favicon 👤 vert -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90' fill='%2300ff41'>👤</text></svg>">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#00ff41;
+  --bg:#000;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--bg);
+  color:var(--green);
+  font-family:'Share Tech Mono', monospace;
+  min-height:100vh;
+}
+
+#matrixCanvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+}
+
+/* Logo */
+.logo{
+  font-size:4rem;
+  color:var(--green);
+}
+
+/* Nom */
+.brand{
+  font-size:3rem;
+  letter-spacing:4px;
+}
+
+/* Boutons */
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.btn{
+  display:grid;
+  grid-template-columns:40px auto;
+  align-items:center;
+  gap:16px;
+  padding:14px 22px;
+  border:1px solid var(--green);
+  color:var(--green);
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:rgba(0,255,65,.15);
+  box-shadow:0 0 15px rgba(0,255,65,.6);
+}
+
+.icon{
+  text-align:center;
+  font-size:1.3rem;
+}
+</style>
+</head>
+
+<body>
+<canvas id="matrixCanvas"></canvas>
+
+<div class="container">
+
+  <div class="logo">👤</div>
+  <div class="brand">ZAKARIA</div>
+
+  <div class="buttons">
+    <a class="btn" href="tel:+33658535771">
+      <div class="icon"><i class="fas fa-phone"></i></div>
+      <div>+33 6 58 53 57 71</div>
+    </a>
+
+    <a class="btn" href="mailto:zakariaaitankach758@gmail.com">
+      <div class="icon"><i class="fas fa-envelope"></i></div>
+      <div>zakariaaitankach758@gmail.com</div>
+    </a>
+
+    <a class="btn" target="_blank" href="https://www.snapchat.com/add/zznkch0">
+      <div class="icon"><i class="fab fa-snapchat-ghost"></i></div>
+      <div>zznkch0</div>
+    </a>
+
+    <a class="btn" target="_blank" href="https://www.instagram.com/zznkch">
+      <div class="icon"><i class="fab fa-instagram"></i></div>
+      <div>@zznkch</div>
+    </a>
+  </div>
+
+</div>
+
+<script>
+const c=document.getElementById("matrixCanvas"),
+ctx=c.getContext("2d");
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();addEventListener("resize",resize);
+
+const chars="01";
+const size=14;
+const cols=c.width/size;
+const drops=Array.from({length:cols},()=>Math.random()*c.height);
+
+setInterval(()=>{
+ctx.fillStyle="rgba(0,0,0,.05)";
+ctx.fillRect(0,0,c.width,c.height);
+ctx.fillStyle="#00ff41";
+ctx.font=size+"px monospace";
+drops.forEach((y,i)=>{
+ctx.fillText(chars[Math.random()*2|0],i*size,y*size);
+drops[i]=y*size>c.height&&Math.random()>.975?0:y+1;
+});
+},50);
+</script>
+
+</body>
+</html>
