@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAKARIA — Contact</title>
+<title>ZAKARIA</title>
 
-<!-- Favicon 👤 vert -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90' fill='%2300ff41'>👤</text></svg>">
+<!-- Favicon avec chevalier d'échecs -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='70' font-size='70' fill='%2300ff41' text-anchor='middle'>♞</text></svg>">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -15,6 +15,7 @@
 :root {
   --green:#00ff41;
   --bg:#000;
+  --hover-bg:rgba(0,255,65,.1);
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -24,12 +25,17 @@ body{
   color:var(--green);
   font-family:'Share Tech Mono', monospace;
   min-height:100vh;
+  overflow-x: hidden;
 }
 
 #matrixCanvas{
   position:fixed;
-  inset:0;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
   z-index:-1;
+  pointer-events:none;
 }
 
 .container{
@@ -38,49 +44,185 @@ body{
   flex-direction:column;
   justify-content:center;
   align-items:center;
-  gap:40px;
+  gap:clamp(30px, 5vw, 50px);
+  padding:clamp(15px, 3vw, 30px);
+  width:100%;
+  max-width:min(1200px, 95vw);
+  margin:0 auto;
 }
 
-/* Logo */
+/* Logo - Icône de chevalier d'échecs seule (sans cercle) */
 .logo{
-  font-size:4rem;
+  font-size:clamp(5rem, 12vw, 8rem);
   color:var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.knight-icon {
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 20px rgba(0,255,65,.7);
+  animation: float 3s ease-in-out infinite;
+}
+
+.knight-icon:hover {
+  transform: scale(1.15) rotate(5deg);
+  text-shadow: 0 0 30px rgba(0,255,65,.9), 0 0 40px rgba(0,255,65,.5);
+  cursor: pointer;
+}
+
+/* Animation de flottement pour l'icône */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Animation de brillance */
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(0,255,65,.7);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(0,255,65,.9), 0 0 40px rgba(0,255,65,.5);
+  }
 }
 
 /* Nom */
 .brand{
-  font-size:3rem;
-  letter-spacing:4px;
+  font-size:clamp(1.8rem, 5vw, 3.5rem);
+  letter-spacing:clamp(2px, 0.5vw, 4px);
+  text-align:center;
+  text-transform:uppercase;
+  text-shadow: 0 0 10px rgba(0,255,65,.5);
 }
 
 /* Boutons */
 .buttons{
   display:flex;
   flex-direction:column;
-  gap:18px;
+  gap:clamp(15px, 3vw, 25px);
+  width:100%;
+  max-width:min(600px, 95vw);
 }
 
 .btn{
   display:grid;
-  grid-template-columns:40px auto;
+  grid-template-columns: clamp(45px, 9vw, 70px) auto;
   align-items:center;
-  gap:16px;
-  padding:14px 22px;
+  gap:clamp(15px, 3vw, 25px);
+  padding:clamp(15px, 3vw, 20px) clamp(20px, 4vw, 30px);
   border:1px solid var(--green);
   color:var(--green);
   text-decoration:none;
-  transition:.3s;
+  transition:all 0.3s ease;
+  border-radius:4px;
+  background:rgba(0, 20, 10, 0.3);
+  position:relative;
+  overflow:hidden;
+  backdrop-filter: blur(5px);
+}
+
+.btn::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(0,255,65,.1), transparent);
+  transition:left 0.6s;
+}
+
+.btn:hover::before {
+  left:100%;
 }
 
 .btn:hover{
-  background:rgba(0,255,65,.15);
-  box-shadow:0 0 15px rgba(0,255,65,.6);
+  background:var(--hover-bg);
+  box-shadow:0 0 20px rgba(0,255,65,.4);
+  transform:translateY(-2px);
+  border-color:#00ff88;
+}
+
+.btn-content {
+  display:flex;
+  flex-direction:column;
+  gap:clamp(4px, 1vw, 8px);
+}
+
+.btn-label {
+  font-size:clamp(0.9rem, 2vw, 1.2rem);
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.btn-info {
+  font-size:clamp(0.8rem, 1.8vw, 1rem);
+  opacity:0.9;
+  letter-spacing:0.5px;
+  font-family:'Courier Prime', monospace;
+  word-break: break-word;
 }
 
 .icon{
   text-align:center;
-  font-size:1.3rem;
+  font-size:clamp(1.3rem, 2.8vw, 2rem);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
 }
+
+/* Responsive */
+@media (max-width:480px) {
+  .btn{
+    grid-template-columns: 45px auto;
+    padding:12px 15px;
+  }
+  
+  .btn-label{
+    font-size:0.9rem;
+  }
+  
+  .btn-info{
+    font-size:0.8rem;
+  }
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo, .brand, .btn {
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+.logo { animation-delay: 0.1s; }
+.brand { animation-delay: 0.3s; }
+.btn:nth-child(1) { animation-delay: 0.5s; }
+.btn:nth-child(2) { animation-delay: 0.6s; }
+.btn:nth-child(3) { animation-delay: 0.7s; }
+.btn:nth-child(4) { animation-delay: 0.8s; }
 </style>
 </head>
 
@@ -88,55 +230,175 @@ body{
 <canvas id="matrixCanvas"></canvas>
 
 <div class="container">
-
-  <div class="logo">👤</div>
+  <!-- Icône de chevalier d'échecs sans cercle -->
+  <div class="logo">
+    <div class="knight-icon" title="♞">
+      ♞
+    </div>
+  </div>
+  
   <div class="brand">ZAKARIA</div>
 
   <div class="buttons">
+    <!-- NUMÉRO -->
     <a class="btn" href="tel:+33658535771">
       <div class="icon"><i class="fas fa-phone"></i></div>
-      <div>+33 6 58 53 57 71</div>
+      <div class="btn-content">
+        <span class="btn-label">NUMÉRO</span>
+        <span class="btn-info">+33 6 58 53 57 71</span>
+      </div>
     </a>
 
+    <!-- EMAIL -->
     <a class="btn" href="mailto:zakariaaitankach758@gmail.com">
       <div class="icon"><i class="fas fa-envelope"></i></div>
-      <div>zakariaaitankach758@gmail.com</div>
+      <div class="btn-content">
+        <span class="btn-label">EMAIL</span>
+        <span class="btn-info">zakariaaitankach758@gmail.com</span>
+      </div>
     </a>
 
+    <!-- SNAPCHAT -->
     <a class="btn" target="_blank" href="https://www.snapchat.com/add/zznkch0">
       <div class="icon"><i class="fab fa-snapchat-ghost"></i></div>
-      <div>zznkch0</div>
+      <div class="btn-content">
+        <span class="btn-label">SNAPCHAT</span>
+        <span class="btn-info">zznkch0</span>
+      </div>
     </a>
 
+    <!-- INSTAGRAM -->
     <a class="btn" target="_blank" href="https://www.instagram.com/zznkch">
       <div class="icon"><i class="fab fa-instagram"></i></div>
-      <div>@zznkch</div>
+      <div class="btn-content">
+        <span class="btn-label">INSTAGRAM</span>
+        <span class="btn-info">zznkch</span>
+      </div>
     </a>
   </div>
-
 </div>
 
 <script>
-const c=document.getElementById("matrixCanvas"),
-ctx=c.getContext("2d");
-function resize(){c.width=innerWidth;c.height=innerHeight}
-resize();addEventListener("resize",resize);
+// Effet Matrix optimisé
+const canvas = document.getElementById('matrixCanvas');
+const ctx = canvas.getContext('2d');
 
-const chars="01";
-const size=14;
-const cols=c.width/size;
-const drops=Array.from({length:cols},()=>Math.random()*c.height);
+let width = window.innerWidth;
+let height = window.innerHeight;
 
-setInterval(()=>{
-ctx.fillStyle="rgba(0,0,0,.05)";
-ctx.fillRect(0,0,c.width,c.height);
-ctx.fillStyle="#00ff41";
-ctx.font=size+"px monospace";
-drops.forEach((y,i)=>{
-ctx.fillText(chars[Math.random()*2|0],i*size,y*size);
-drops[i]=y*size>c.height&&Math.random()>.975?0:y+1;
+// Paramètres Matrix
+const chars = '01';
+const charSize = 16;
+let columns = Math.floor(width / charSize);
+let drops = [];
+
+// Initialiser les gouttes
+function initMatrix() {
+  columns = Math.floor(width / charSize);
+  drops = [];
+  for (let i = 0; i < columns; i++) {
+    drops[i] = Math.random() * -100; // Commencer au-dessus de l'écran
+  }
+}
+
+// Redimensionnement
+function resizeCanvas() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+  initMatrix();
+}
+
+// Animation Matrix
+function drawMatrix() {
+  // Fond semi-transparent pour effet de traînée
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+  ctx.fillRect(0, 0, width, height);
+  
+  // Couleur et police
+  ctx.fillStyle = '#00ff41';
+  ctx.font = `${charSize}px 'Share Tech Mono', monospace`;
+  ctx.textAlign = 'center';
+  
+  // Dessiner les caractères
+  for (let i = 0; i < drops.length; i++) {
+    const x = i * charSize;
+    const y = drops[i] * charSize;
+    
+    // Caractère aléatoire
+    const char = chars[Math.floor(Math.random() * chars.length)];
+    
+    // Dessiner avec effet de brillance
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = '#00ff41';
+    ctx.fillText(char, x + charSize/2, y);
+    ctx.shadowBlur = 0;
+    
+    // Réinitialiser si la goutte sort de l'écran
+    if (y > height + charSize * 10) {
+      drops[i] = 0;
+    }
+    
+    // Déplacer vers le bas
+    drops[i] += 1;
+  }
+  
+  requestAnimationFrame(drawMatrix);
+}
+
+// Démarrer l'animation
+window.addEventListener('load', () => {
+  resizeCanvas();
+  drawMatrix();
 });
-},50);
+
+window.addEventListener('resize', resizeCanvas);
+
+// Effet d'interaction avec la souris
+window.addEventListener('mousemove', (e) => {
+  const mouseX = e.clientX;
+  const mouseY = e.clientY;
+  
+  // Perturber les gouttes près de la souris
+  for (let i = 0; i < drops.length; i++) {
+    const x = i * charSize;
+    const y = drops[i] * charSize;
+    
+    const distance = Math.sqrt((x - mouseX) ** 2 + (y - mouseY) ** 2);
+    
+    if (distance < 100) {
+      drops[i] -= 2; // Accélérer vers le haut
+    }
+  }
+});
+
+// Effet supplémentaire : animation de l'icône de chevalier
+const knightIcon = document.querySelector('.knight-icon');
+
+// Au survol de l'icône, ajouter une animation de rotation
+knightIcon.addEventListener('mouseenter', function() {
+  this.style.animation = 'none';
+  setTimeout(() => {
+    this.style.animation = 'float 3s ease-in-out infinite, glow 2s ease-in-out infinite';
+  }, 10);
+});
+
+knightIcon.addEventListener('mouseleave', function() {
+  this.style.animation = 'float 3s ease-in-out infinite';
+});
+
+// Cliquer sur l'icône pour un effet spécial
+knightIcon.addEventListener('click', function() {
+  this.style.transform = 'scale(1.3) rotate(360deg)';
+  this.style.transition = 'transform 0.8s ease';
+  this.style.textShadow = '0 0 40px rgba(0,255,65,1), 0 0 60px rgba(0,255,65,0.8)';
+  
+  setTimeout(() => {
+    this.style.transform = '';
+    this.style.textShadow = '';
+  }, 800);
+});
 </script>
 
 </body>
